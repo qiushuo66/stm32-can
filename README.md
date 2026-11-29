@@ -1,30 +1,30 @@
-# STM32 ����״̬�������Զ�����֤ƽ̨
+# STM32 车身状态控制与自动化验证平台
 
-��Ʒ�ֿ⣺[qiushuo66/stm32-can](https://github.com/qiushuo66/stm32-can)���ֿ������� CAN����ǰ M0 ��δʵ�� CAN ͨ�ţ����巶Χ���¡�
+作品仓库：[qiushuo66/stm32-can](https://github.com/qiushuo66/stm32-can)。仓库名包含 CAN，当前 M0 尚未实现 CAN 通信，具体范围如下。
 
-ͨ��һ����ģ�⳵�ſ�����������Сʵ�飬�� MCU �����߼��������⡢��Ԫ���Ժ�������������������γɿɸ��ֵ���ְ��Ʒ��ʵ������ɱ���Ŀ���ж��壬������������ҵͨ�ñ�׼��
+通过一个“模拟车门控制照明”的小实验，把 MCU 控制逻辑、需求拆解、单元测试和问题分析连起来，逐步形成可复现的求职作品。实验规则由本项目自行定义，不代表汽车行业通用标准。
 
-**��ǰ��� M0������ C99 ״̬����20 �� PC ��Ԫ���ԡ������ű��Ϳ����ĵ���** ���� Windows 11 + MinGW GCC 15.1.0 ʵ������ **20/20 ����ͨ����48 �μ�顢0 ʧ��**��STM32 �弶���̡�����������Ӳ����ʾ��δ��ɡ�
+**当前完成 M0：独立 C99 状态机、20 个 PC 单元测试、构建脚本和开发文档。** 本地 Windows 11 + MinGW GCC 15.1.0 实际运行 **20/20 用例通过、48 次检查、0 失败**。STM32 板级工程、按键消抖和硬件演示尚未完成。
 
-## ��Ʒ����뵱ǰ״̬
+## 作品入口与当前状态
 
-| ���� | ��ǰ״̬����� |
+| 内容 | 当前状态与入口 |
 | --- | --- |
-| �����߼� | **��ʵ��**��[ͷ�ļ�](include/body_control.h)��[ʵ��](src/body_control.c)���� GPIO/HAL/RTOS ������ |
-| PC ��֤ | **���� Windows PC ����**��[���Դ���](tests/test_body_control.c)��[ִ�б���](docs/test-report.md)��[����������ӳ��](docs/test-plan.md)�� |
-| STM32 ʵ�� | **����֤**���ͺ��ݰ� STM32F103C8T6 �滮���Ⱥ˶�ʵ�Keil ���롢���غ� GPIO �Դ���顣 |
-| Ӳ����ʾ | **�����**����ǰû��ʵ����Ƶ��弶���Ա��棻�������ڴ˴�������ʵ���ӡ�׼������� [Ӳ���ĵ�](docs/hardware.md)�� |
-| GitHub Actions | ������ Ubuntu PC ���ԣ�ʵ���ƶ����н���� [Actions](https://github.com/qiushuo66/stm32-can/actions)���뱾�غ�ʵ�����ֱ��¼�� |
-| GitHub ���� | �����ֿ⣺[qiushuo66/stm32-can](https://github.com/qiushuo66/stm32-can)��Ĭ�Ϸ�֧ `main`��[������¼��ά����ʽ](docs/publishing.md)�� |
-| ��һ�׶� | **�ƻ�ʵ�� M1**��ȷ�ϰ忨�� Keil �������ٽ��밴����LED �����ʱ����[����·�ߺ���һ�� 5 Сʱ����](docs/roadmap.md)�� |
+| 控制逻辑 | **已实现**：[头文件](include/body_control.h)、[实现](src/body_control.c)。无 GPIO/HAL/RTOS 依赖。 |
+| PC 验证 | **已在 Windows PC 测试**：[测试代码](tests/test_body_control.c)、[执行报告](docs/test-report.md)、[需求与用例映射](docs/test-plan.md)。 |
+| STM32 实物 | **待验证**：型号暂按 STM32F103C8T6 规划，先核对实物。Keil 编译、下载和 GPIO 仍待检查。 |
+| 硬件演示 | **待完成**：当前没有实物视频或板级测试报告；制作后在此处添加真实链接。准备事项见 [硬件文档](docs/hardware.md)。 |
+| GitHub Actions | **Ubuntu PC 测试已通过**：20/20 用例、48 次检查。[首次运行记录](https://github.com/qiushuo66/stm32-can/actions/runs/46249550228)，与本地和实物结果分别记录。 |
+| GitHub 发布 | 公开仓库：[qiushuo66/stm32-can](https://github.com/qiushuo66/stm32-can)，默认分支 `main`。[发布记录和维护方式](docs/publishing.md)。 |
+| 下一阶段 | **计划实现 M1**：确认板卡和 Keil 环境，再接入按键、LED 与毫秒时基。[完整路线和下一次 5 小时任务](docs/roadmap.md)。 |
 
-## �����������֤
+## 如何运行与验证
 
-��Ҫ **Python 3 ��֧�� C99 �� GCC**�������� PATH �С������ű�ֻ�� Python ��׼�⣻C ���Բ����� Unity�������������������ء�������֤��׼ȷ�汾�� [ִ�б���](docs/test-report.md)��
+需要 **Python 3 和支持 C99 的 GCC**，二者在 PATH 中。构建脚本只用 Python 标准库；C 测试不依赖 Unity、第三方包或联网下载。本次验证的准确版本见 [执行报告](docs/test-report.md)。
 
 ### Windows PowerShell
 
-��¡�ֿ�����ֿ��Ŀ¼��ִ�У�
+克隆仓库后进入仓库根目录，执行：
 
 ```powershell
 git clone https://github.com/qiushuo66/stm32-can.git
@@ -32,7 +32,7 @@ cd stm32-can
 python tools/run_tests.py
 ```
 
-������ʹ�� Python Launcher���ɸ�Ϊ `py -3 tools/run_tests.py`������������ PATH ʱ��ָ��ʵ��λ�ã�
+若电脑使用 Python Launcher，可改为 `py -3 tools/run_tests.py`。编译器不在 PATH 时可指定实际位置：
 
 ```powershell
 python tools/run_tests.py --cc 'D:\your-toolchain\bin\gcc.exe'
@@ -40,17 +40,17 @@ python tools/run_tests.py --cc 'D:\your-toolchain\bin\gcc.exe'
 
 ### Ubuntu / Linux
 
-���Ѱ�װ Python 3 �� GCC �Ļ����У�
+在已安装 Python 3 和 GCC 的环境中：
 
 ```sh
 python3 tools/run_tests.py
 ```
 
-�����������������α���ʵ���� Windows��Ubuntu �������δ��֤��
+这里给出复现命令；本次本地实测是 Windows，Ubuntu 虚拟机尚未验证。
 
-### ������ Python��ֱ�ӱ��� C
+### 不经过 Python，直接编译 C
 
-Windows PowerShell���ڲֿ��Ŀ¼ִ�У�
+Windows PowerShell，在仓库根目录执行：
 
 ```powershell
 New-Item -ItemType Directory -Force build | Out-Null
@@ -58,7 +58,7 @@ gcc -std=c99 -Wall -Wextra -Werror -pedantic -O2 -Iinclude src/body_control.c te
 if ($LASTEXITCODE -eq 0) { .\build\body_control_tests.exe }
 ```
 
-Linux��
+Linux：
 
 ```sh
 mkdir -p build
@@ -66,50 +66,50 @@ gcc -std=c99 -Wall -Wextra -Werror -pedantic -O2 -Iinclude src/body_control.c te
 ./build/body_control_tests
 ```
 
-����������� PASS/FAIL��ȫ��ͨ��ʱĩ��Ϊ��
+测试输出逐项 PASS/FAIL，全部通过时末行为：
 
 ```text
 RESULT: 20/20 tests passed, 48 checks, 0 failed
 ```
 
-�ű��ȱ��������У����������ʧ��ʱ���ط��㣻����ʧ�ܲ���ִ�оɶ����ơ�����������־д�� `build/test-results.txt`������Ŀ¼���ύ��ʹ������ C ������Ϊ�˱����Ķ���������������ʧ�ܼ�鲻�� `NDEBUG` Ӱ�죻��ģ����������� Unity��
+脚本先编译再运行，编译或用例失败时返回非零；编译失败不会执行旧二进制。完整本次日志写到 `build/test-results.txt`，构建目录不提交。使用轻量 C 检查宏是为了便于阅读输入和期望结果，失败检查不受 `NDEBUG` 影响；规模扩大后再评估 Unity。
 
-## �װ���Ϊ
+## 首版行为
 
-- �ϵ�Ϊ�Զ�ģʽ���Źء�����K1 ��һ����Ч�¼��л���״̬��
-- K2 ��һ����Ч�¼����Զ� �� ǿ�ƿ� �� ǿ�ƹ� �� �Զ�ѭ����
-- �Զ�ģʽ�����������ƣ�����ת���ź󱣳����ƣ����� 3000 ms Ϩ�ơ�
-- ��ʱ�ڼ��ؿ���ȡ��Ϩ�ƣ��ظ�������Ų��Ƴ�ԭ���ޡ�
-- ����ǿ��ģʽ����ɼ�ʱ��ǿ��ģʽ���ֵ������ͬʱ��¼��״̬��
-- �����Զ�ʱ����ǰ��״̬���������Ź���������ơ�
+- 上电为自动模式、门关、灯灭；K1 的一次有效事件切换门状态。
+- K2 的一次有效事件按自动 → 强制开 → 强制关 → 自动循环。
+- 自动模式开门立即亮灯；开门转关门后保持亮灯，经过 3000 ms 熄灯。
+- 计时期间重开门取消熄灯；重复报告关门不推迟原期限。
+- 进入强制模式清除旧计时；强制模式保持灯输出，同时记录门状态。
+- 返回自动时按当前门状态决定亮灭，门关则立即灭灯。
 
-������š����պ͵���Լ���� [����](docs/requirements.md)�����߼��ӿڽ����ⲿ `uint32_t` ����ֵ���������ڵ��ں�ĵ�һ�� `tick` ���¼�����ʱ�������������û�к�̨��ʱ�̡߳�����ֱ��ע��ʱ�䣬����ÿ��������ʵ�ȴ� 3 �롣���������������ں����������֤��
+完整编号、验收和调用约定见 [需求](docs/requirements.md)。纯逻辑接口接收外部 `uint32_t` 毫秒值；调用者在到期后的第一次 `tick` 或事件调用时更新输出，核心没有后台计时线程。测试直接注入时间，无需每个用例真实等待 3 秒。物理按键消抖属于后续接入层验证。
 
-## �������ĵ�����
+## 代码与文档导航
 
 ```text
-include/body_control.h       ״̬���ӿ������Լ��
-src/body_control.c           �� C ״̬��
-tests/test_body_control.c    20 ����Ϊ��߽�����
-tools/run_tests.py           ��׼�⹹����������
-.github/workflows/          ������ PC ���Ե� CI
-docs/requirements.md        ����������������
-docs/design.md              ״̬���ӿڡ���ʱ�뽲��ʾ��
-docs/test-plan.md            ���Է�Χ������ӳ��
-docs/test-report.md          ��ʵ��ִ�еĽ��
-docs/hardware.md             Ӳ���嵥�ʹ��˶���
-docs/roadmap.md              ѧϰ�����������������Գɹ�
-AGENTS.md                   ������������֤Լ��
+include/body_control.h       状态、接口与调用约定
+src/body_control.c           纯 C 状态机
+tests/test_body_control.c    20 个行为与边界用例
+tools/run_tests.py           标准库构建与测试入口
+.github/workflows/          仅运行 PC 测试的 CI
+docs/requirements.md        规则编号与验收条件
+docs/design.md              状态、接口、计时与讲解示例
+docs/test-plan.md            测试范围与需求映射
+docs/test-report.md          已实际执行的结果
+docs/hardware.md             硬件清单和待核对项
+docs/roadmap.md              学习、开发、验收与面试成果
+AGENTS.md                   后续开发和验证约定
 ```
 
-������Ӳ��ͨ�����¼���ʱ�䡢��״̬�����ӣ���ϸ���ͼ� [����ĵ�](docs/design.md)��Ŀǰ������ HAL��FreeRTOS��CAN �����ռλ���롣
+核心与硬件通过“事件、时间、灯状态”连接，详细解释见 [设计文档](docs/design.md)。目前不放置 HAL、FreeRTOS、CAN 或诊断占位代码。
 
-## ����������չʾ�ھ�
+## 持续开发与展示口径
 
-��Ŀ���� MCU ���������ʵϰѧϰ����ÿ��Լ 5 Сʱ��СĿ���ƽ����������ΰ��Ű弶���롢���ڡ�CAN ����/�ϱ�/����/��ʱ���������ʵ�顢Python ���ܲ��Ա��桢FreeRTOS ����Դѹ������������ UDS������ CAN ·�ɼ� Docker��Bootloader��OTA��LIN��Ethernet Ϊ������չ�����Ϲ��ܵ�ǰ��Ϊ�ƻ������ [·��](docs/roadmap.md)��
+项目面向 MCU 软件与测试实习学习，按每天约 5 小时、小目标推进。后续依次安排板级接入、串口、CAN 控制/上报/过滤/超时与网络管理实验、Python 功能测试报告、FreeRTOS 与资源压力分析、少量 UDS、虚拟 CAN 路由及 Docker；Bootloader、OTA、LIN、Ethernet 为长期扩展。以上功能当前均为计划，详见 [路线](docs/roadmap.md)。
 
-ÿ��������Ϊͬ���������󡢲��Ժ�˵�����ֱ��¼��ʵ�֡�PC �Ѳ��ԡ�STM32 ʵ������֤���ƻ�ʵ�֡��ƶ�ͨ��ֻ֤���ô��ƶ����з�Χ����������Ƶ�ͱ���ʼ��������֤��Ϊ׼��
+每次新增行为同步补充需求、测试和说明；分别记录已实现、PC 已测试、STM32 实物已验证、计划实现。云端通过只证明该次云端运行范围；简历、视频和报告始终以已有证据为准。
 
-## ������Ŀ���ܣ���ǰ M0��
+## 简历项目介绍（当前 M0）
 
-������Ӳ������� C99 ���ŵƿ���״̬����ʵ���Զ�/ǿ��ģʽ�� 3000 ms ��ʱ���ƣ�ͨ��ģ��ʱ���д 20 ����Ԫ���ԣ����Ǳ߽硢ģʽ�л����ظ��¼��ͼ�ʱ���ƣ��� Windows PC ����֤ͨ��������������׷�١�����ĵ��� GitHub Actions PC �������̡�STM32 �� CAN ����Ϊ�����ƻ���
+开发与硬件解耦的 C99 车门灯控制状态机，实现自动/强制模式与 3000 ms 延时控制；通过模拟时间编写 20 个单元测试，覆盖边界、模式切换、重复事件和计时回绕，在 Windows PC 与 GitHub Actions Ubuntu 环境中验证通过，并建立需求追踪和设计文档。STM32 与 CAN 接入为后续计划。
