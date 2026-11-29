@@ -1,0 +1,23 @@
+name: PC C tests
+
+on: [push, pull_request, workflow_dispatch]
+
+permissions:
+  contents: read
+
+jobs:
+  pc-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Build and test pure C core
+        run: python tools/run_tests.py
+      - name: Upload PC test log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ubuntu-pc-test-log
+          path: build/test-results.txt

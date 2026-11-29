@@ -1,0 +1,15 @@
+/build/
+__pycache__/
+*.pyc
+*.o
+*.obj
+*.exe
+*.axf
+*.elf
+*.hex
+*.bin
+*.map
+*.uvguix.*
+*.uvoptx
+.DS_Store
+Thumbs.db
