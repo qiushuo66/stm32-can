@@ -1,24 +1,28 @@
 # STM32 车身状态控制与自动化验证平台
 
-作品仓库：[qiushuo66/stm32-can](https://github.com/qiushuo66/stm32-can)。仓库名包含 CAN，当前 M0 尚未实现 CAN 通信，具体范围如下。
+作品仓库：[qiushuo66/stm32-can](https://github.com/qiushuo66/stm32-can)。当前尚未实现 CAN 通信。最新进度与证据范围见 [项目进度](docs/progress.md)。
 
 通过一个“模拟车门控制照明”的小实验，把 MCU 控制逻辑、需求拆解、单元测试和问题分析连起来，逐步形成可复现的求职作品。实验规则由本项目自行定义，不代表汽车行业通用标准。
 
-**当前完成 M0：独立 C99 状态机、20 个 PC 单元测试、构建脚本和开发文档。** 本地 Windows 11 + MinGW GCC 15.1.0 实际运行 **20/20 用例通过、48 次检查、0 失败**。STM32 板级工程、按键消抖和硬件演示尚未完成。
+**进度更新：2026-11-30。** GitHub 已发布 M0 独立 C99 核心及 20 个测试，Windows 和 Ubuntu CI 均通过。本地开发已推进到双按键三模式与 USART1 串口版：三模式获得用户实物成功反馈；串口版已有 **75 个 PC 用例、812 次检查、0 失败**及 Keil 编译通过记录，串口硬件收发仍待验证。
+
+**发布范围：当前可从本仓库克隆复现的源码仍是 M0。** 本次同步本地开发进度；新版板级/串口源码和 75 用例尚待整理发布，不能把现有 CI 的 20 用例结果当成新版 75 用例的云端结果。
 
 ## 作品入口与当前状态
 
 | 内容 | 当前状态与入口 |
 | --- | --- |
-| 控制逻辑 | **已实现**：[头文件](include/body_control.h)、[实现](src/body_control.c)。无 GPIO/HAL/RTOS 依赖。 |
-| PC 验证 | **已在 Windows PC 测试**：[测试代码](tests/test_body_control.c)、[执行报告](docs/test-report.md)、[需求与用例映射](docs/test-plan.md)。 |
-| STM32 实物 | **待验证**：型号暂按 STM32F103C8T6 规划，先核对实物。Keil 编译、下载和 GPIO 仍待检查。 |
-| 硬件演示 | **待完成**：当前没有实物视频或板级测试报告；制作后在此处添加真实链接。准备事项见 [硬件文档](docs/hardware.md)。 |
-| GitHub Actions | **Ubuntu PC 测试已通过**：20/20 用例、48 次检查。[首次运行记录](https://github.com/qiushuo66/stm32-can/actions/runs/46249550228)，与本地和实物结果分别记录。 |
+| 控制逻辑 | **M0 已发布**：[头文件](include/body_control.h)、[实现](src/body_control.c)。本地新版另有消抖、板级和串口模块，源码待发布。 |
+| PC 验证 | M0：20 用例、48 次检查；本地串口版：75 用例、812 次检查。分别见 [M0 报告](docs/test-report.md)与[最新进度](docs/progress.md)。 |
+| STM32 实物 | 用户已确认 MCU 为 STM32F103C8T6，并在本地记录中反馈双按键三模式验证成功。新版串口收发、精确时序及逐项证据待补充。 |
+| 硬件演示 | **待补充**：暂无已录制视频及逐项时序报告；用户功能反馈与待验证项见 [硬件记录](docs/hardware.md)。 |
+| GitHub Actions | **M0 Ubuntu PC 测试通过**：20/20、48 次检查。[已核对运行](https://github.com/qiushuo66/stm32-can/actions/runs/46249695207)。尚不运行本地新版 75 用例。 |
 | GitHub 发布 | 公开仓库：[qiushuo66/stm32-can](https://github.com/qiushuo66/stm32-can)，默认分支 `main`。[发布记录和维护方式](docs/publishing.md)。 |
-| 下一阶段 | **计划实现 M1**：确认板卡和 Keil 环境，再接入按键、LED 与毫秒时基。[完整路线和下一次 5 小时任务](docs/roadmap.md)。 |
+| 下一目标 | CH340G 与 USART1 实物联调，验证命令、日志并回归双按键；随后整理发布新版源码与测试。[路线和 5 小时任务](docs/roadmap.md)。 |
 
 ## 如何运行与验证
+
+以下命令运行已发布 M0 的 20 个测试。本地新版的命令、已有结果及待发布状态见 [进度记录](docs/progress.md)。
 
 需要 **Python 3 和支持 C99 的 GCC**，二者在 PATH 中。构建脚本只用 Python 标准库；C 测试不依赖 Unity、第三方包或联网下载。本次验证的准确版本见 [执行报告](docs/test-report.md)。
 
@@ -96,20 +100,21 @@ tools/run_tests.py           标准库构建与测试入口
 docs/requirements.md        规则编号与验收条件
 docs/design.md              状态、接口、计时与讲解示例
 docs/test-plan.md            测试范围与需求映射
-docs/test-report.md          已实际执行的结果
+docs/test-report.md          M0 的历史执行报告
+docs/progress.md             当前进度、证据与源码发布范围
 docs/hardware.md             硬件清单和待核对项
 docs/roadmap.md              学习、开发、验收与面试成果
 AGENTS.md                   后续开发和验证约定
 ```
 
-核心与硬件通过“事件、时间、灯状态”连接，详细解释见 [设计文档](docs/design.md)。目前不放置 HAL、FreeRTOS、CAN 或诊断占位代码。
+M0 核心与硬件通过“事件、时间、灯状态”连接，详细解释见 [设计文档](docs/design.md)。本地板级/串口开发进度另行记录；本仓库不为尚未实现的 FreeRTOS、CAN 或诊断模块创建占位代码。
 
 ## 持续开发与展示口径
 
-项目面向 MCU 软件与测试实习学习，按每天约 5 小时、小目标推进。后续依次安排板级接入、串口、CAN 控制/上报/过滤/超时与网络管理实验、Python 功能测试报告、FreeRTOS 与资源压力分析、少量 UDS、虚拟 CAN 路由及 Docker；Bootloader、OTA、LIN、Ethernet 为长期扩展。以上功能当前均为计划，详见 [路线](docs/roadmap.md)。
+项目面向 MCU 软件与测试实习学习，按每天约 5 小时、小目标推进。后续依次安排板级接入、串口、CAN 控制/上报/过滤/超时与网络管理实验、Python 功能测试报告、FreeRTOS 与资源压力分析、少量 UDS、虚拟 CAN 路由及 Docker；Bootloader、OTA、LIN、Ethernet 为长期扩展。各阶段的真实状态、验收目标和后续计划见 [路线](docs/roadmap.md)。
 
 每次新增行为同步补充需求、测试和说明；分别记录已实现、PC 已测试、STM32 实物已验证、计划实现。云端通过只证明该次云端运行范围；简历、视频和报告始终以已有证据为准。
 
-## 简历项目介绍（当前 M0）
+## 简历项目介绍（当前已发布 M0 范围）
 
-开发与硬件解耦的 C99 车门灯控制状态机，实现自动/强制模式与 3000 ms 延时控制；通过模拟时间编写 20 个单元测试，覆盖边界、模式切换、重复事件和计时回绕，在 Windows PC 与 GitHub Actions Ubuntu 环境中验证通过，并建立需求追踪和设计文档。STM32 与 CAN 接入为后续计划。
+开发与硬件解耦的 C99 车门灯控制状态机，实现自动/强制模式与 3000 ms 延时控制；通过模拟时间编写 20 个单元测试，覆盖边界、模式切换、重复事件和计时回绕，在 Windows PC 与 GitHub Actions Ubuntu 环境中验证通过，并建立需求追踪和设计文档。本段仅描述已发布 M0；本地 STM32 进度见 [项目进度](docs/progress.md)，CAN 尚未实现。
