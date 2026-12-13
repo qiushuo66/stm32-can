@@ -71,7 +71,10 @@ int main(void)
     can.rx_dlc = 1U; can.rx_first = 4U; can.tx_faults = 2U;
     paint(&light, &can, 6200U);
     CHECK(contains("RX:12 TX:34")); CHECK(contains("LAST:200 DLC:1 DATA:04"));
+    /* Ten decimal digits plus all eight ESR digits must fit a 30-column row. */
+    can.tx_faults = UINT32_MAX;
     errors = 4U; paint(&light, &can, 6300U); CHECK(contains("CAN: BUS OFF"));
+    CHECK(contains("TXFAIL:4294967295 ESR:00000004"));
     ++tests; panel_id = 0xFFFFU; clock_ready = false;
     CHECK(display_init() == 0xFFFFU); paint(&light, &can, 6400U);
     CHECK(contains("CHECK PANEL")); CHECK(contains("CLOCK FAIL / DISABLED"));

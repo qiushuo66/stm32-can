@@ -79,7 +79,7 @@ void display_poll(const door_light_t *light, const display_can_t *can,
                        (unsigned int)can->rx_id, (unsigned int)can->rx_dlc,
                        (unsigned int)can->rx_first);
         row_text(8U, text);
-        (void)snprintf(text, sizeof(text), "TX FAIL:%lu ESR:%08lX",
+        (void)snprintf(text, sizeof(text), "TXFAIL:%lu ESR:%08lX",
                        (unsigned long)can->tx_faults, (unsigned long)can_bus_error_status());
         row_text(9U, text);
         row_text(10U, "KEY0: DOOR   KEY1: MODE");
