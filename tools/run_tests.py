@@ -14,6 +14,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--cc", default=os.environ.get("CC", "gcc"),
                         help="GCC-compatible compiler executable (default: CC or gcc)")
+    parser.add_argument("--m0-only", action="store_true", help="only the historic 3-second core")
     args = parser.parse_args()
     compiler = shutil.which(args.cc)
     if compiler is None:
@@ -48,6 +49,12 @@ def main():
         # Never execute a stale binary when compilation fails.
         if status == 0:
             status = run([str(executable)])
+        if status == 0 and not args.m0_only:
+            for script in ("tests/run_tests.py", "tests/run_f407_tests.py"):
+                log.append("=== " + script + " ===")
+                status = run([sys.executable, script, "--cc", compiler])
+                if status != 0:
+                    break
     except OSError as error:
         log.append("Execution error: {}".format(error))
         status = 2

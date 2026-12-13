@@ -1,6 +1,19 @@
-/build/
+# Keil build output and local editor state
+kproject/Objects/
+kproject/Listings/
+kproject2/Objects/
+kproject2/Listings/
+*.uvguix.*
+*.uvoptx.bak
+*.bak
+
+# Host test output
+tests/build/
 __pycache__/
 *.pyc
+
+# Local engineering files, historical exports and host artifacts
+/build/
 *.o
 *.obj
 *.exe
@@ -9,7 +22,17 @@ __pycache__/
 *.hex
 *.bin
 *.map
-*.uvguix.*
 *.uvoptx
 .DS_Store
 Thumbs.db
+DebugConfig/
+*.scvd
+/work/
+/exports/
+/STM32F10xxx*.pdf
+
+# Local vendor inputs. See docs/board-setup.md
+/kproject/Startup/startup_stm32f10x_md.s
+/kproject2/Startup/startup_stm32f407xx.s
+/kproject2/BSP/font_ascii.h
+/kproject2/BSP/lcd_init_data.h
